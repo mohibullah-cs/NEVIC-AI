@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a12">
+  <meta name="description" content="NEVIC AI is a personal AI assistant for research, productivity, calculations and everyday tasks.">
+  <title>NEVIC AI — Personal AI Assistant</title>
+  <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand"><span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 11C21 8 15.5 8.5 14.5 13C10 13.5 8.5 18.5 11 21.5C8 24 9 30 13 31C12.5 35.5 17.5 38.5 20.5 36.5C21.5 38 23 37.5 23 36Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 19H18.5L16 16.5M23 28H19L16.5 30.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 11V37M27 15H33V12M27 24H38M27 33H33V36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="11" r="2.3" fill="#fff"/><circle cx="39" cy="24" r="2.3" fill="#fff"/><circle cx="33" cy="37" r="2.3" fill="#fff"/></svg></span><div><b class="wordmark">NEVIC <i>AI</i></b><small>Personal AI Assistant</small></div></div>
+      <button id="new-chat" class="primary">＋ New conversation</button>
+      <input id="search" type="search" placeholder="Search conversations" aria-label="Search conversations">
+      <h2>History</h2>
+      <nav id="history" aria-label="Conversation history"></nav>
+      <details id="tools-panel"><summary>Assistant tools <span id="tool-count"></span></summary><ul id="tool-list"></ul></details>
+      <div id="themes" role="group" aria-label="Colour theme">
+        <span>Theme</span>
+        <button data-theme="ocean" title="Ocean blue" aria-label="Ocean blue theme"></button>
+        <button data-theme="violet" title="Violet" aria-label="Violet theme"></button>
+        <button data-theme="emerald" title="Emerald" aria-label="Emerald theme"></button>
+        <button data-theme="gold" title="Gold" aria-label="Gold theme"></button>
+      </div>
+    </aside>
+    <div id="scrim"></div>
+    <main>
+      <header>
+        <button id="menu" class="icon" aria-label="Open sidebar">☰</button>
+        <h1 id="title">New chat</h1>
+      </header>
+      <div id="banner" hidden>No Groq API key found. Copy <code>.env.example</code> to <code>.env</code>, add your key, then restart NEVIC.</div>
+      <section id="chat" aria-live="polite">
+        <div id="welcome">
+          <span class="logo big"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 11C21 8 15.5 8.5 14.5 13C10 13.5 8.5 18.5 11 21.5C8 24 9 30 13 31C12.5 35.5 17.5 38.5 20.5 36.5C21.5 38 23 37.5 23 36Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 19H18.5L16 16.5M23 28H19L16.5 30.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 11V37M27 15H33V12M27 24H38M27 33H33V36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="11" r="2.3" fill="#fff"/><circle cx="39" cy="24" r="2.3" fill="#fff"/><circle cx="33" cy="37" r="2.3" fill="#fff"/></svg></span>
+          <h2>What can we work on today?</h2>
+          <p>Your intelligent assistant for research, productivity and everyday tasks.</p>
+          <div id="suggestions">
+            <button>What is 18% of 45,750?</button>
+            <button>Search the web for the latest Python release</button>
+            <button>Save a note: submit Project 3 this week</button>
+            <button>What time is it in Tokyo and London?</button>
+          </div>
+        </div>
+        <div id="messages"></div>
+      </section>
+      <form id="composer">
+        <textarea id="input" rows="1" maxlength="8000" placeholder="Message NEVIC AI…" aria-label="Message NEVIC AI"></textarea>
+        <button id="send" class="primary" aria-label="Send">↑</button>
+      </form>
+      <p class="hint">NEVIC AI · Created by Mohib Ullah · Enter to send · Shift+Enter for a new line</p>
+    </main>
+  </div>
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/highlight.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
